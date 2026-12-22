@@ -14,180 +14,180 @@
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#fff;color:#333;line-height:1.7}
-        .header{background:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
-        .hamburger{cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
-        .hamburger span{display:block;width:28px;height:3px;background:#333;border-radius:2px;transition:.3s}
-        .header-logo{font-size:1.3rem;font-weight:700;color:#333}
-        .lang-toggle{display:flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #333;border-radius:25px;background:none;color:#333;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
-        .lang-toggle:hover{background:#333;color:#fff}
-        .lang-toggle svg{width:20px;height:20px;fill:currentColor}
-        .identity-bar{background:#ffeb3b;border-bottom:none;padding:10px 20px;text-align:center;font-size:.85rem;color:#000}
-        .identity-bar strong{color:#000}
-        .disclaimer-banner{background:#fff;border:2px solid #e0e0e0;padding:16px 24px;margin:0;font-size:.78rem;color:#000;line-height:1.6;text-align:center}
-        .disclaimer-banner .disclaimer-logo{display:block;width:60px;height:60px;object-fit:contain;margin:14px auto 4px}
-        .disclaimer-banner strong{color:#000}
-        .disclaimer-btns{display:flex;flex-direction:column;gap:8px;max-width:320px;margin:14px auto 40px}
-        .disclaimer-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;border-radius:24px;font-size:.9rem;font-weight:700;text-decoration:none;transition:.3s;border:2px solid #ffeb3b;color:#ffeb3b;background:#800020}
-        .disclaimer-btn:hover{background:#5c0018;color:#ffeb3b;border-color:#ffeb3b}
-        .disclaimer-btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
-        .disclaimer-btn img{width:26px;height:26px;object-fit:contain;flex-shrink:0}
-        .side-menu-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000}
-        .side-menu-overlay.active{display:block}
-        .side-menu{position:fixed;top:0;right:-300px;width:300px;height:100%;background:#fff;z-index:2001;transition:right .3s ease;padding:30px 20px;overflow-y:auto}
-        .side-menu.active{right:0}
-        .side-menu-close{font-size:1.8rem;cursor:pointer;color:#800020;background:none;border:none;margin-bottom:25px}
-        .side-menu ul{list-style:none}
-        .side-menu ul li{padding:12px 0;border-bottom:1px solid #eee}
-        .side-menu ul li a{text-decoration:none;color:#333;font-size:1rem;font-weight:500;transition:.3s}
-        .side-menu ul li a:hover{color:#800020}
-        .hero{background:#fff;color:#333;padding:55px 20px 45px;text-align:center;position:relative;overflow:hidden}
-        .hero::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(128,0,32,.04) 0%,transparent 70%);pointer-events:none}
-        .hero h1{font-size:2rem;margin-bottom:10px;font-weight:800;position:relative;color:#800020}
-        .hero p{font-size:1.05rem;max-width:700px;margin:0 auto 10px;position:relative;color:#555}
-        .hero-subtitle{font-size:1rem;color:#777;margin-bottom:25px}
-        .guide-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:900px;margin:30px auto 0;padding:0 10px;position:relative}
-        .guide-step{background:#fff;border:2px solid #333;border-radius:14px;padding:24px 18px;text-align:center;transition:.3s}
-        .guide-step:hover{background:#f9f9f9;transform:translateY(-3px)}
-        .step-number{width:40px;height:40px;background:#fff;color:#800020;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;margin:0 auto 12px}
-        .guide-step h3{font-size:1rem;font-weight:700;margin-bottom:6px;color:#333}
-        .guide-step p{font-size:.88rem;color:#666;line-height:1.5}
-        .section-title{font-size:1.5rem;font-weight:700;color:#333;margin-bottom:20px;text-align:center;position:relative}
-        .section-title::after{content:'';display:block;width:60px;height:4px;background:#800020;margin:12px auto 0;border-radius:2px}
-        .content-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
-        .info-card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05);margin-bottom:18px;border:1px solid #fff3cd}
-        .info-card h3{font-size:1.1rem;font-weight:700;color:#800020;margin-bottom:12px}
-        .info-card p,.info-card li{color:#555;font-size:.95rem;line-height:1.9}
-        .info-card ul{padding-right:20px;margin-top:8px}
-        .info-card ul li{margin-bottom:5px}
-        .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-        .plan-card{background:#fff;border-radius:14px;padding:28px 22px;box-shadow:0 2px 12px rgba(0,0,0,.04);border:1px solid #fff3cd;text-align:center}
-        .plan-card h3{font-size:1.05rem;font-weight:700;color:#333;margin-bottom:8px}
-        .plan-type{display:inline-block;padding:4px 14px;background:#800020;color:#fff;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:12px}
-        .plan-card p{font-size:.9rem;color:#666;line-height:1.6}
-        .plan-card ul{text-align:right;padding-right:16px;margin-top:10px}
-        .plan-card ul li{font-size:.88rem;color:#555;margin-bottom:4px;line-height:1.6}
-        .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-        .tip-card{background:#fff;border-radius:12px;padding:24px 22px;box-shadow:0 1px 10px rgba(0,0,0,.04);border-right:4px solid #800020}
-        .tip-card h3{font-size:.98rem;font-weight:700;color:#333;margin-bottom:8px}
-        .tip-card p{font-size:.9rem;color:#666;line-height:1.7}
-        .about-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
-        .about-card{background:#fff;border-radius:16px;padding:35px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05)}
-        .about-card p{text-align:center;color:#555;font-size:1rem;line-height:1.9}
-        .faq-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
-        .faq-item{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.04);overflow:hidden}
-        .faq-question{width:100%;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:#333;text-align:right;transition:.3s}
-        .faq-question:hover{background:#fffbea}
-        .faq-question .arrow{width:20px;height:20px;fill:#800020;transition:transform .3s;flex-shrink:0;margin-right:15px}
-        .faq-item.active .faq-question .arrow{transform:rotate(180deg)}
-        .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
-        .faq-answer-inner{padding:0 24px 20px;color:#666;line-height:1.8;font-size:.95rem}
-        .legal-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
-        .disclaimer-box{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:18px 24px;margin-bottom:20px;font-size:.93rem;color:#555;line-height:1.7;text-align:center}
-        .disclaimer-box strong{color:#800020}
-        .legal-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-        .legal-link{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff;border-radius:10px;text-decoration:none;color:#333;font-weight:500;box-shadow:0 1px 8px rgba(0,0,0,.04);transition:.3s}
-        .legal-link:hover{box-shadow:0 4px 15px rgba(0,0,0,.1);color:#800020}
-        .legal-link svg{width:18px;height:18px;fill:#800020;flex-shrink:0}
-        .footer{background:#33000f;color:#ccc;padding:50px 20px 30px}
-        .footer-content{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
-        .footer-col h3{color:#fff;font-size:1.1rem;margin-bottom:18px;position:relative}
-        .footer-col h3::after{content:'';display:block;width:40px;height:3px;background:#800020;margin-top:8px;border-radius:2px}
-        .footer-col p,.footer-col a{color:#aaa;font-size:.95rem;line-height:2;text-decoration:none;transition:.3s}
-        .footer-col a:hover{color:#ffd600}
-        .footer-col ul{list-style:none}
-        .footer-col ul li a{display:block}
-        .footer-info-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
-        .footer-info-item svg{width:18px;height:18px;fill:#ffd600;flex-shrink:0;margin-top:4px}
-        .footer-bottom{max-width:1100px;margin:30px auto 0;padding-top:20px;border-top:1px solid #52001a;text-align:center;font-size:.82rem;color:#e0a0a0}
-        .footer-bottom .footer-disclaimer{margin-bottom:12px;font-size:.8rem;line-height:1.7;max-width:800px;margin-left:auto;margin-right:auto;color:#d08a8a}
-        .floating-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#555;padding:12px 50px 12px 20px;font-size:.82rem;line-height:1.6;text-align:center;z-index:9999;box-shadow:0 -2px 15px rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.06)}
-        .floating-banner strong{color:#5c0018}
-        .floating-banner span{color:#800020;font-weight:700}
-        .floating-banner-close{position:absolute;top:50%;left:auto;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px}
-        .floating-banner-close:hover{color:#333}
+        .page-head{background:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
+        .burger{cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
+        .burger span{display:block;width:28px;height:3px;background:#333;border-radius:2px;transition:.3s}
+        .brandmark{font-size:1.3rem;font-weight:700;color:#333}
+        .lang-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #333;border-radius:25px;background:none;color:#333;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
+        .lang-btn:hover{background:#333;color:#fff}
+        .lang-btn svg{width:20px;height:20px;fill:currentColor}
+        .biz-strip{background:#ffeb3b;border-bottom:none;padding:10px 20px;text-align:center;font-size:.85rem;color:#000}
+        .biz-strip strong{color:#000}
+        .notice-strip{background:#fff;border:2px solid #e0e0e0;padding:16px 24px;margin:0;font-size:.78rem;color:#000;line-height:1.6;text-align:center}
+        .notice-strip .disclaimer-logo{display:block;width:60px;height:60px;object-fit:contain;margin:14px auto 4px}
+        .notice-strip strong{color:#000}
+        .shortcut-set{display:flex;flex-direction:column;gap:8px;max-width:320px;margin:14px auto 40px}
+        .shortcut{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;border-radius:24px;font-size:.9rem;font-weight:700;text-decoration:none;transition:.3s;border:2px solid #ffeb3b;color:#ffeb3b;background:#800020}
+        .shortcut:hover{background:#5c0018;color:#ffeb3b;border-color:#ffeb3b}
+        .shortcut svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+        .shortcut img{width:26px;height:26px;object-fit:contain;flex-shrink:0}
+        .panel-scrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000}
+        .panel-scrim.active{display:block}
+        .panel{position:fixed;top:0;right:-300px;width:300px;height:100%;background:#fff;z-index:2001;transition:right .3s ease;padding:30px 20px;overflow-y:auto}
+        .panel.active{right:0}
+        .panel-close{font-size:1.8rem;cursor:pointer;color:#800020;background:none;border:none;margin-bottom:25px}
+        .panel ul{list-style:none}
+        .panel ul li{padding:12px 0;border-bottom:1px solid #eee}
+        .panel ul li a{text-decoration:none;color:#333;font-size:1rem;font-weight:500;transition:.3s}
+        .panel ul li a:hover{color:#800020}
+        .lead{background:#fff;color:#333;padding:55px 20px 45px;text-align:center;position:relative;overflow:hidden}
+        .lead::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(128,0,32,.04) 0%,transparent 70%);pointer-events:none}
+        .lead h1{font-size:2rem;margin-bottom:10px;font-weight:800;position:relative;color:#800020}
+        .lead p{font-size:1.05rem;max-width:700px;margin:0 auto 10px;position:relative;color:#555}
+        .lead-sub{font-size:1rem;color:#777;margin-bottom:25px}
+        .howto-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:900px;margin:30px auto 0;padding:0 10px;position:relative}
+        .howto-item{background:#fff;border:2px solid #333;border-radius:14px;padding:24px 18px;text-align:center;transition:.3s}
+        .howto-item:hover{background:#f9f9f9;transform:translateY(-3px)}
+        .step-badge{width:40px;height:40px;background:#fff;color:#800020;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;margin:0 auto 12px}
+        .howto-item h3{font-size:1rem;font-weight:700;margin-bottom:6px;color:#333}
+        .howto-item p{font-size:.88rem;color:#666;line-height:1.5}
+        .head-title{font-size:1.5rem;font-weight:700;color:#333;margin-bottom:20px;text-align:center;position:relative}
+        .head-title::after{content:'';display:block;width:60px;height:4px;background:#800020;margin:12px auto 0;border-radius:2px}
+        .segment{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .fact-card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05);margin-bottom:18px;border:1px solid #fff3cd}
+        .fact-card h3{font-size:1.1rem;font-weight:700;color:#800020;margin-bottom:12px}
+        .fact-card p,.fact-card li{color:#555;font-size:.95rem;line-height:1.9}
+        .fact-card ul{padding-right:20px;margin-top:8px}
+        .fact-card ul li{margin-bottom:5px}
+        .tiers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+        .tier-card{background:#fff;border-radius:14px;padding:28px 22px;box-shadow:0 2px 12px rgba(0,0,0,.04);border:1px solid #fff3cd;text-align:center}
+        .tier-card h3{font-size:1.05rem;font-weight:700;color:#333;margin-bottom:8px}
+        .tier-name{display:inline-block;padding:4px 14px;background:#800020;color:#fff;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:12px}
+        .tier-card p{font-size:.9rem;color:#666;line-height:1.6}
+        .tier-card ul{text-align:right;padding-right:16px;margin-top:10px}
+        .tier-card ul li{font-size:.88rem;color:#555;margin-bottom:4px;line-height:1.6}
+        .notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+        .note-card{background:#fff;border-radius:12px;padding:24px 22px;box-shadow:0 1px 10px rgba(0,0,0,.04);border-right:4px solid #800020}
+        .note-card h3{font-size:.98rem;font-weight:700;color:#333;margin-bottom:8px}
+        .note-card p{font-size:.9rem;color:#666;line-height:1.7}
+        .bio-zone{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .bio-box{background:#fff;border-radius:16px;padding:35px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05)}
+        .bio-box p{text-align:center;color:#555;font-size:1rem;line-height:1.9}
+        .qa-zone{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .qa-entry{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.04);overflow:hidden}
+        .qa-title{width:100%;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:#333;text-align:right;transition:.3s}
+        .qa-title:hover{background:#fffbea}
+        .qa-title .caret{width:20px;height:20px;fill:#800020;transition:transform .3s;flex-shrink:0;margin-right:15px}
+        .qa-entry.active .qa-title .caret{transform:rotate(180deg)}
+        .qa-text{max-height:0;overflow:hidden;transition:max-height .3s ease}
+        .qa-text-inner{padding:0 24px 20px;color:#666;line-height:1.8;font-size:.95rem}
+        .docs-zone{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .notice-panel{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:18px 24px;margin-bottom:20px;font-size:.93rem;color:#555;line-height:1.7;text-align:center}
+        .notice-panel strong{color:#800020}
+        .docs-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+        .docs-item{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff;border-radius:10px;text-decoration:none;color:#333;font-weight:500;box-shadow:0 1px 8px rgba(0,0,0,.04);transition:.3s}
+        .docs-item:hover{box-shadow:0 4px 15px rgba(0,0,0,.1);color:#800020}
+        .docs-item svg{width:18px;height:18px;fill:#800020;flex-shrink:0}
+        .page-foot{background:#33000f;color:#ccc;padding:50px 20px 30px}
+        .foot-layout{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+        .foot-column h3{color:#fff;font-size:1.1rem;margin-bottom:18px;position:relative}
+        .foot-column h3::after{content:'';display:block;width:40px;height:3px;background:#800020;margin-top:8px;border-radius:2px}
+        .foot-column p,.foot-column a{color:#aaa;font-size:.95rem;line-height:2;text-decoration:none;transition:.3s}
+        .foot-column a:hover{color:#ffd600}
+        .foot-column ul{list-style:none}
+        .foot-column ul li a{display:block}
+        .foot-line{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+        .foot-line svg{width:18px;height:18px;fill:#ffd600;flex-shrink:0;margin-top:4px}
+        .foot-end{max-width:1100px;margin:30px auto 0;padding-top:20px;border-top:1px solid #52001a;text-align:center;font-size:.82rem;color:#e0a0a0}
+        .foot-end .foot-notice{margin-bottom:12px;font-size:.8rem;line-height:1.7;max-width:800px;margin-left:auto;margin-right:auto;color:#d08a8a}
+        .promo-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#555;padding:12px 50px 12px 20px;font-size:.82rem;line-height:1.6;text-align:center;z-index:9999;box-shadow:0 -2px 15px rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.06)}
+        .promo-bar strong{color:#5c0018}
+        .promo-bar span{color:#800020;font-weight:700}
+        .promo-dismiss{position:absolute;top:50%;left:auto;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+        .promo-dismiss:hover{color:#333}
         @media(max-width:768px){
-            .hero h1{font-size:1.5rem}
-            .hero p{font-size:.95rem}
-            .section-title{font-size:1.3rem}
-            .footer-content{grid-template-columns:1fr;gap:30px}
-            .disclaimer-banner{font-size:.88rem;padding:14px 18px}
+            .lead h1{font-size:1.5rem}
+            .lead p{font-size:.95rem}
+            .head-title{font-size:1.3rem}
+            .foot-layout{grid-template-columns:1fr;gap:30px}
+            .notice-strip{font-size:.88rem;padding:14px 18px}
         }
     </style>
 </head>
 <body>
 
-<header class="header">
-    <button class="hamburger" id="menuBtn" aria-label="القائمة">
+<header class="page-head">
+    <button class="burger" id="navToggle" aria-label="القائمة">
         <span></span><span></span><span></span>
     </button>
-    <div class="header-logo">seanotetech</div>
-    <a href="en.html" class="lang-toggle">
+    <div class="brandmark">seanotetech</div>
+    <a href="en.html" class="lang-btn">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         EN
     </a>
 </header>
 
-<div class="identity-bar">
+<div class="biz-strip">
     <strong>المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح</strong>
 </div>
 
-<div class="disclaimer-banner">
+<div class="notice-strip">
     <strong>إخلاء مسؤولية:</strong> هذا الموقع دليل إرشادي مستقل تديره <strong>شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح</strong> (رخصة رقم: 2768) ولا يتبع لشركة أوريدو (Ooredoo) أو يمثلها رسمياً بأي شكل. جميع العلامات التجارية المذكورة ملك لأصحابها.
-    <div class="disclaimer-btns">
-        <a href="#guide" class="disclaimer-btn">كيف تعبئة رصيد أوريدو</a>
-        <a href="#guide" class="disclaimer-btn">دليل إعادة تعبئة أوريدو</a>
-        <a href="#bill-payment" class="disclaimer-btn">طريقة دفع فواتير أوريدو</a>
-        <a href="#bill-payment" class="disclaimer-btn">شرح إعادة تفعيل الخطوط المفصولة</a>
+    <div class="shortcut-set">
+        <a href="#recharge-steps" class="shortcut">كيف تعبئة رصيد أوريدو</a>
+        <a href="#recharge-steps" class="shortcut">دليل إعادة تعبئة أوريدو</a>
+        <a href="#bill-pay" class="shortcut">طريقة دفع فواتير أوريدو</a>
+        <a href="#bill-pay" class="shortcut">شرح إعادة تفعيل الخطوط المفصولة</a>
     </div>
 </div>
 
-<div class="side-menu-overlay" id="menuOverlay"></div>
-<nav class="side-menu" id="sideMenu">
-    <button class="side-menu-close" id="menuClose">&times;</button>
+<div class="panel-scrim" id="navScrim"></div>
+<nav class="panel" id="navPanel">
+    <button class="panel-close" id="navClose">&times;</button>
     <ul>
-        <li><a href="#guide">دليل الشحن</a></li>
-        <li><a href="#plans">الباقات والخطط</a></li>
-        <li><a href="#tips">نصائح وإرشادات</a></li>
-        <li><a href="#about">من نحن</a></li>
-        <li><a href="#faq">الأسئلة الشائعة</a></li>
-        <li><a href="#legal">الصفحات القانونية</a></li>
-        <li><a href="#contact">تواصل معنا</a></li>
+        <li><a href="#recharge-steps">دليل الشحن</a></li>
+        <li><a href="#packages">الباقات والخطط</a></li>
+        <li><a href="#advice">نصائح وإرشادات</a></li>
+        <li><a href="#company">من نحن</a></li>
+        <li><a href="#questions">الأسئلة الشائعة</a></li>
+        <li><a href="#legal-docs">الصفحات القانونية</a></li>
+        <li><a href="#reach">تواصل معنا</a></li>
     </ul>
 </nav>
 
-<section class="hero">
+<section class="lead">
     <h1>دليل تعبئة رصيد أوريدو الكويت</h1>
-    <p class="hero-subtitle">دليل إرشادي مستقل من المعلومات التقنية والاتصالات (أي تي آند تي)</p>
+    <p class="lead-sub">دليل إرشادي مستقل من المعلومات التقنية والاتصالات (أي تي آند تي)</p>
     <p>دليل شامل يساعدك على فهم طرق تعبئة رصيد أوريدو الكويت وسداد الفواتير واختيار الباقة المناسبة عبر القنوات الرسمية لأوريدو.</p>
-    <div class="guide-steps">
-        <div class="guide-step">
-            <div class="step-number">1</div>
+    <div class="howto-list">
+        <div class="howto-item">
+            <div class="step-badge">1</div>
             <h3>تعرّف على الخدمة</h3>
             <p>اقرأ المعلومات التفصيلية عن شحن الرصيد ودفع الفواتير</p>
         </div>
-        <div class="guide-step">
-            <div class="step-number">2</div>
+        <div class="howto-item">
+            <div class="step-badge">2</div>
             <h3>اختر الطريقة المناسبة</h3>
             <p>قارن بين طرق الشحن المتاحة واختر ما يناسبك</p>
         </div>
-        <div class="guide-step">
-            <div class="step-number">3</div>
+        <div class="howto-item">
+            <div class="step-badge">3</div>
             <h3>جهّز بياناتك</h3>
             <p>تأكد من تجهيز رقم الهاتف ووسيلة الدفع</p>
         </div>
-        <div class="guide-step">
-            <div class="step-number">4</div>
+        <div class="howto-item">
+            <div class="step-badge">4</div>
             <h3>أتمم عبر القنوات الرسمية</h3>
             <p>توجه لتطبيق أو موقع أوريدو الرسمي لإتمام العملية</p>
         </div>
     </div>
 </section>
 
-<section class="content-section" id="guide" style="margin-top:50px">
-    <h2 class="section-title">دليل تعبئة رصيد أوريدو الكويت</h2>
+<section class="segment" id="recharge-steps" style="margin-top:50px">
+    <h2 class="head-title">دليل تعبئة رصيد أوريدو الكويت</h2>
     <br>
 
-    <div class="info-card">
+    <div class="fact-card">
         <h3>طرق تعبئة الرصيد المتاحة</h3>
         <p>توفر أوريدو الكويت عدة طرق رسمية لتعبئة الرصيد:</p>
         <ul>
@@ -200,7 +200,7 @@
         </ul>
     </div>
 
-    <div class="info-card" id="bill-payment">
+    <div class="fact-card" id="bill-pay">
         <h3>كيفية سداد فاتورة أوريدو</h3>
         <p>لمشتركي خطوط الفوترة (آجلة الدفع)، تتوفر عدة طرق لسداد الفاتورة:</p>
         <ul>
@@ -212,7 +212,7 @@
         </ul>
     </div>
 
-    <div class="info-card">
+    <div class="fact-card">
         <h3>الاستعلام عن الرصيد والاستهلاك</h3>
         <p>يمكنك معرفة رصيدك واستهلاكك في أوريدو الكويت بعدة طرق:</p>
         <ul>
@@ -223,7 +223,7 @@
         </ul>
     </div>
 
-    <div class="info-card">
+    <div class="fact-card">
         <h3>تحويل الرصيد بين الأرقام</h3>
         <p>يمكنك تحويل رصيد من رقمك إلى رقم أوريدو آخر في الكويت:</p>
         <ul>
@@ -235,12 +235,12 @@
     </div>
 </section>
 
-<section class="content-section" id="plans">
-    <h2 class="section-title">أنواع الباقات والخطط</h2>
+<section class="segment" id="packages">
+    <h2 class="head-title">أنواع الباقات والخطط</h2>
     <br>
-    <div class="plans-grid">
-        <div class="plan-card">
-            <span class="plan-type">مسبقة الدفع</span>
+    <div class="tiers-grid">
+        <div class="tier-card">
+            <span class="tier-name">مسبقة الدفع</span>
             <h3>خطوط الدفع المسبق</h3>
             <p>خطوط بريبيد للتحكم الكامل في الإنفاق:</p>
             <ul>
@@ -251,8 +251,8 @@
                 <li>صلاحية الخط تعتمد على آخر تعبئة</li>
             </ul>
         </div>
-        <div class="plan-card">
-            <span class="plan-type">آجلة الدفع</span>
+        <div class="tier-card">
+            <span class="tier-name">آجلة الدفع</span>
             <h3>خطوط الفوترة الشهرية</h3>
             <p>خطوط بوستبيد بفاتورة شهرية ثابتة:</p>
             <ul>
@@ -263,8 +263,8 @@
                 <li>خدمات مميزة وامتيازات حصرية</li>
             </ul>
         </div>
-        <div class="plan-card">
-            <span class="plan-type">إنترنت</span>
+        <div class="tier-card">
+            <span class="tier-name">إنترنت</span>
             <h3>باقات الإنترنت والبيانات</h3>
             <p>باقات متنوعة تناسب كل الاحتياجات:</p>
             <ul>
@@ -278,111 +278,111 @@
     </div>
 </section>
 
-<section class="content-section" id="tips">
-    <h2 class="section-title">نصائح وإرشادات مفيدة</h2>
+<section class="segment" id="advice">
+    <h2 class="head-title">نصائح وإرشادات مفيدة</h2>
     <br>
-    <div class="tips-grid">
-        <div class="tip-card">
+    <div class="notes-grid">
+        <div class="note-card">
             <h3>وفّر في فاتورتك</h3>
             <p>راجع استهلاكك الشهري عبر تطبيق أوريدو بانتظام واختر الباقة المتناسبة مع استخدامك الفعلي. فعّل إشعارات الاستهلاك لتجنب الرسوم الإضافية.</p>
         </div>
-        <div class="tip-card">
+        <div class="note-card">
             <h3>احمِ حسابك وشريحتك</h3>
             <p>فعّل رمز PIN لشريحتك ولا تشارك بياناتك مع أحد. استخدم كلمة مرور قوية لحساب أوريدو وفعّل التحقق بخطوتين لحماية حسابك.</p>
         </div>
-        <div class="tip-card">
+        <div class="note-card">
             <h3>تابع العروض والخصومات</h3>
             <p>تابع تطبيق أوريدو وحساباتهم على إنستغرام وتويتر للاطلاع على أحدث العروض الحصرية والخصومات الموسمية.</p>
         </div>
-        <div class="tip-card">
+        <div class="note-card">
             <h3>إعدادات التجوال الدولي</h3>
             <p>قبل السفر فعّل باقة التجوال المناسبة من التطبيق. أوريدو تقدم باقات تجوال لأغلب الوجهات بأسعار أفضل من التجوال العادي.</p>
         </div>
-        <div class="tip-card">
+        <div class="note-card">
             <h3>نقل رقمك إلى أوريدو</h3>
             <p>إذا أردت الانتقال لأوريدو مع الحفاظ على رقمك الحالي، اطلب نقل الرقم (MNP) بزيارة أحد فروع أوريدو مع هويتك الكويتية.</p>
         </div>
-        <div class="tip-card">
+        <div class="note-card">
             <h3>أرقام خدمة العملاء</h3>
             <p>للدعم الفوري اتصل على 121 من خط أوريدو أو 1805555 من أي خط آخر. الدردشة المباشرة متاحة عبر التطبيق والموقع الرسمي.</p>
         </div>
     </div>
 </section>
 
-<section class="about-section" id="about">
-    <div class="about-card">
-        <h2 class="section-title">من نحن</h2>
+<section class="bio-zone" id="company">
+    <div class="bio-box">
+        <h2 class="head-title">من نحن</h2>
         <p>المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح هي شركة منطقة حرة مرخصة من هيئة المنطقة الحرة بجبل علي (جافزا) برقم رخصة 2768. يقدم هذا الموقع دليلاً إرشادياً مستقلاً يوضح لمستخدمي أوريدو الكويت كيفية تعبئة الرصيد وسداد الفواتير واختيار الباقات من خلال القنوات الرسمية. لا نقوم بتحصيل أي مدفوعات أو معالجة عمليات تعبئة أو شحن مباشرة.</p>
     </div>
 </section>
 
-<section class="faq-section" id="faq">
-    <h2 class="section-title">الأسئلة الشائعة</h2>
+<section class="qa-zone" id="questions">
+    <h2 class="head-title">الأسئلة الشائعة</h2>
     <br>
-    <div class="faq-item"><button class="faq-question"><span>ما هو هذا الموقع وما الخدمة التي يقدمها؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">هذا الموقع دليل إرشادي مستقل تديره شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح. يهدف لتقديم معلومات شاملة ومفيدة حول خدمات أوريدو الكويت مثل تعبئة الرصيد وسداد الفواتير واختيار الباقات. الموقع لا يقوم بأي عمليات مالية أو تعبئة مباشرة.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>هل هذا الموقع تابع لأوريدو أو وكيل رسمي؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">لا، هذا الموقع منصة مستقلة تماماً وغير تابعة لشركة أوريدو، ولا يمثلها أو يعمل كوكيل رسمي لها. نحن نقدم معلومات إرشادية فقط لمساعدة المستخدمين.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>من المسؤول عن إدارة هذا الموقع؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">يُدار بواسطة شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح، شركة منطقة حرة مرخصة من هيئة المنطقة الحرة بجبل علي (جافزا) برقم رخصة 2768. المدير: خالد عبدالمقصود علي عفيفي.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>كيف يمكنني تعبئة رصيد أوريدو الكويت؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">يمكنك تعبئة رصيدك عبر عدة طرق رسمية: تطبيق أوريدو، الموقع الرسمي، بطاقات الشحن من منافذ البيع، أجهزة الخدمة الذاتية، التطبيقات المصرفية، أو عبر كود *122#. اقرأ القسم التفصيلي أعلاه لمعرفة المزيد.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>ما الفرق بين الدفع المسبق والفوترة الشهرية؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">الدفع المسبق (بريبيد) يتطلب تعبئة الرصيد مسبقاً ويمنحك تحكماً كاملاً بالإنفاق بدون عقد. الفوترة الشهرية (بوستبيد) تعمل بفاتورة شهرية ثابتة وتوفر حزم أكبر مع إمكانية اقتناء أجهزة بالتقسيط.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>هل يمكنني تعبئة رصيد لرقم آخر؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">نعم، تتيح معظم طرق التعبئة إمكانية شحن رصيد لرقم آخر. عبر التطبيق أو الموقع الرسمي يمكنك إدخال رقم المستفيد، وعبر كود *122* يمكنك تحويل رصيد مباشرة.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>هل يجمع هذا الموقع مدفوعات أو بيانات بنكية؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">لا، هذا الموقع لا يجمع أي مدفوعات ولا يطلب أو يخزن بيانات البطاقات البنكية أو المعلومات المالية. الموقع يقدم معلومات إرشادية فقط.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>كيف أتواصل مع خدمة عملاء أوريدو الكويت؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">اتصل على 121 من خط أوريدو أو 1805555 من أي خط آخر. تتوفر أيضاً الدردشة المباشرة عبر تطبيق أوريدو والموقع الرسمي وحساباتهم على وسائل التواصل الاجتماعي.</div></div></div>
-    <div class="faq-item"><button class="faq-question"><span>كيف أتواصل مع إدارة هذا الموقع؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">يمكنك التواصل مع إدارة شركة أي تي آند تي عبر البريد الإلكتروني newdso@ifza.ae أو الهاتف +971-503124863.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>ما هو هذا الموقع وما الخدمة التي يقدمها؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">هذا الموقع دليل إرشادي مستقل تديره شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح. يهدف لتقديم معلومات شاملة ومفيدة حول خدمات أوريدو الكويت مثل تعبئة الرصيد وسداد الفواتير واختيار الباقات. الموقع لا يقوم بأي عمليات مالية أو تعبئة مباشرة.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>هل هذا الموقع تابع لأوريدو أو وكيل رسمي؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">لا، هذا الموقع منصة مستقلة تماماً وغير تابعة لشركة أوريدو، ولا يمثلها أو يعمل كوكيل رسمي لها. نحن نقدم معلومات إرشادية فقط لمساعدة المستخدمين.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>من المسؤول عن إدارة هذا الموقع؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">يُدار بواسطة شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح، شركة منطقة حرة مرخصة من هيئة المنطقة الحرة بجبل علي (جافزا) برقم رخصة 2768. المدير: خالد عبدالمقصود علي عفيفي.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>كيف يمكنني تعبئة رصيد أوريدو الكويت؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">يمكنك تعبئة رصيدك عبر عدة طرق رسمية: تطبيق أوريدو، الموقع الرسمي، بطاقات الشحن من منافذ البيع، أجهزة الخدمة الذاتية، التطبيقات المصرفية، أو عبر كود *122#. اقرأ القسم التفصيلي أعلاه لمعرفة المزيد.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>ما الفرق بين الدفع المسبق والفوترة الشهرية؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">الدفع المسبق (بريبيد) يتطلب تعبئة الرصيد مسبقاً ويمنحك تحكماً كاملاً بالإنفاق بدون عقد. الفوترة الشهرية (بوستبيد) تعمل بفاتورة شهرية ثابتة وتوفر حزم أكبر مع إمكانية اقتناء أجهزة بالتقسيط.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>هل يمكنني تعبئة رصيد لرقم آخر؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">نعم، تتيح معظم طرق التعبئة إمكانية شحن رصيد لرقم آخر. عبر التطبيق أو الموقع الرسمي يمكنك إدخال رقم المستفيد، وعبر كود *122* يمكنك تحويل رصيد مباشرة.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>هل يجمع هذا الموقع مدفوعات أو بيانات بنكية؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">لا، هذا الموقع لا يجمع أي مدفوعات ولا يطلب أو يخزن بيانات البطاقات البنكية أو المعلومات المالية. الموقع يقدم معلومات إرشادية فقط.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>كيف أتواصل مع خدمة عملاء أوريدو الكويت؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">اتصل على 121 من خط أوريدو أو 1805555 من أي خط آخر. تتوفر أيضاً الدردشة المباشرة عبر تطبيق أوريدو والموقع الرسمي وحساباتهم على وسائل التواصل الاجتماعي.</div></div></div>
+    <div class="qa-entry"><button class="qa-title"><span>كيف أتواصل مع إدارة هذا الموقع؟</span><svg class="caret" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="qa-text"><div class="qa-text-inner">يمكنك التواصل مع إدارة شركة أي تي آند تي عبر البريد الإلكتروني newdso@ifza.ae أو الهاتف +971-503124863.</div></div></div>
 </section>
 
-<section class="legal-section" id="legal">
-    <h2 class="section-title">الصفحات القانونية</h2>
+<section class="docs-zone" id="legal-docs">
+    <h2 class="head-title">الصفحات القانونية</h2>
     <br>
-    <div class="disclaimer-box">
+    <div class="notice-panel">
         <strong>إخلاء مسؤولية:</strong> هذا الموقع دليل إرشادي مستقل تديره شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح (رخصة رقم: 2768). لا يمثل أوريدو ولا يرتبط بها عبر أي شراكة أو وكالة رسمية. الموقع لا يجمع مدفوعات ولا يعالج عمليات تعبئة مباشرة. جميع الأسماء والعلامات التجارية والشعارات المذكورة ملك لأصحابها.
     </div>
-    <div class="legal-links">
-        <a href="terms.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v5c0 .55.45 1 1 1h5v10H6z"/></svg>الشروط والأحكام</a>
-        <a href="privacy.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>سياسة الخصوصية</a>
-        <a href="disclaimer.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>إخلاء المسؤولية</a>
-        <a href="en.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>English Version</a>
+    <div class="docs-set">
+        <a href="terms.html" class="docs-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v5c0 .55.45 1 1 1h5v10H6z"/></svg>الشروط والأحكام</a>
+        <a href="privacy.html" class="docs-item"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>سياسة الخصوصية</a>
+        <a href="disclaimer.html" class="docs-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>إخلاء المسؤولية</a>
+        <a href="en.html" class="docs-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>English Version</a>
     </div>
 </section>
 
-<footer class="footer" id="contact">
-    <div class="footer-content">
-        <div class="footer-col">
+<footer class="page-foot" id="reach">
+    <div class="foot-layout">
+        <div class="foot-column">
             <h3>معلومات الشركة</h3>
-            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg><div><strong>المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح</strong></div></div>
-            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg><div>رخصة رقم: 2768 | JAFZA</div></div>
-            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><div>المنطقة الحرة بجبل علي، دبي، الإمارات</div></div>
+            <div class="foot-line"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg><div><strong>المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح</strong></div></div>
+            <div class="foot-line"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg><div>رخصة رقم: 2768 | JAFZA</div></div>
+            <div class="foot-line"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><div>المنطقة الحرة بجبل علي، دبي، الإمارات</div></div>
         </div>
-        <div class="footer-col">
+        <div class="foot-column">
             <h3>تواصل معنا</h3>
-            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><div><a href="mailto:newdso@ifza.ae">newdso@ifza.ae</a></div></div>
-            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><div><a href="tel:+971503124863" dir="ltr">+971-503124863</a></div></div>
-            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 7c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg><div>المدير: خالد عبدالمقصود علي عفيفي</div></div>
+            <div class="foot-line"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><div><a href="mailto:newdso@ifza.ae">newdso@ifza.ae</a></div></div>
+            <div class="foot-line"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><div><a href="tel:+971503124863" dir="ltr">+971-503124863</a></div></div>
+            <div class="foot-line"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 7c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg><div>المدير: خالد عبدالمقصود علي عفيفي</div></div>
         </div>
-        <div class="footer-col">
+        <div class="foot-column">
             <h3>روابط سريعة</h3>
             <ul>
-                <li><a href="#guide">دليل الشحن</a></li>
-                <li><a href="#plans">الباقات والخطط</a></li>
-                <li><a href="#tips">نصائح وإرشادات</a></li>
-                <li><a href="#faq">الأسئلة الشائعة</a></li>
-                <li><a href="#legal">الصفحات القانونية</a></li>
+                <li><a href="#recharge-steps">دليل الشحن</a></li>
+                <li><a href="#packages">الباقات والخطط</a></li>
+                <li><a href="#advice">نصائح وإرشادات</a></li>
+                <li><a href="#questions">الأسئلة الشائعة</a></li>
+                <li><a href="#legal-docs">الصفحات القانونية</a></li>
             </ul>
         </div>
     </div>
-    <div class="footer-bottom">
-        <p class="footer-disclaimer">إخلاء مسؤولية: هذا الموقع دليل إرشادي مستقل تديره شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح (رخصة رقم: 2768). لا يمثل أوريدو ولا يرتبط بها. الموقع لا يجمع مدفوعات ولا يعالج عمليات تعبئة. جميع العلامات التجارية ملك لأصحابها.</p>
+    <div class="foot-end">
+        <p class="foot-notice">إخلاء مسؤولية: هذا الموقع دليل إرشادي مستقل تديره شركة المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح (رخصة رقم: 2768). لا يمثل أوريدو ولا يرتبط بها. الموقع لا يجمع مدفوعات ولا يعالج عمليات تعبئة. جميع العلامات التجارية ملك لأصحابها.</p>
         <p>&copy; 2026 المعلومات التقنية والاتصالات (أي تي آند تي) ش.م.ح - جميع الحقوق محفوظة</p>
     </div>
 </footer>
 
 
 <script>
-const menuBtn=document.getElementById('menuBtn'),sideMenu=document.getElementById('sideMenu'),menuOverlay=document.getElementById('menuOverlay'),menuClose=document.getElementById('menuClose');
-function openMenu(){sideMenu.classList.add('active');menuOverlay.classList.add('active')}
-function closeMenu(){sideMenu.classList.remove('active');menuOverlay.classList.remove('active')}
-menuBtn.addEventListener('click',openMenu);menuClose.addEventListener('click',closeMenu);menuOverlay.addEventListener('click',closeMenu);
-document.querySelectorAll('.side-menu a').forEach(l=>l.addEventListener('click',closeMenu));
-document.querySelectorAll('.faq-question').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement,answer=item.querySelector('.faq-answer'),isActive=item.classList.contains('active');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('active');i.querySelector('.faq-answer').style.maxHeight=null});if(!isActive){item.classList.add('active');answer.style.maxHeight=answer.scrollHeight+'px'}})});
+const navToggle=document.getElementById('navToggle'),navPanel=document.getElementById('navPanel'),navScrim=document.getElementById('navScrim'),navClose=document.getElementById('navClose');
+function openMenu(){navPanel.classList.add('active');navScrim.classList.add('active')}
+function closeMenu(){navPanel.classList.remove('active');navScrim.classList.remove('active')}
+navToggle.addEventListener('click',openMenu);navClose.addEventListener('click',closeMenu);navScrim.addEventListener('click',closeMenu);
+document.querySelectorAll('.panel a').forEach(l=>l.addEventListener('click',closeMenu));
+document.querySelectorAll('.qa-title').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement,answer=item.querySelector('.qa-text'),isActive=item.classList.contains('active');document.querySelectorAll('.qa-entry').forEach(i=>{i.classList.remove('active');i.querySelector('.qa-text').style.maxHeight=null});if(!isActive){item.classList.add('active');answer.style.maxHeight=answer.scrollHeight+'px'}})});
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
 </script>
 </body>

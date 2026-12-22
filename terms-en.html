@@ -8,53 +8,53 @@
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f5f5f5;color:#333;line-height:1.8}
-        .header{background:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
-        .header-logo{font-size:1.3rem;font-weight:700;color:#800020;text-decoration:none}
-        .lang-toggle{display:flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #800020;border-radius:25px;background:none;color:#800020;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
-        .lang-toggle:hover{background:#800020;color:#fff}
-        .identity-bar{background:#fffbea;border-bottom:1px solid #b2dfdb;padding:10px 20px;text-align:center;font-size:.85rem;color:#555}
-        .identity-bar strong{color:#5c0018}
-        .page-hero{background:linear-gradient(135deg,#004d56,#800020);color:#fff;padding:40px 20px;text-align:center}
-        .page-hero h1{font-size:1.8rem;font-weight:700;margin-bottom:8px}
-        .page-hero p{font-size:.95rem;opacity:.85}
-        .content{max-width:900px;margin:40px auto;padding:0 20px}
-        .content-card{background:#fff;border-radius:16px;padding:40px 35px;box-shadow:0 2px 15px rgba(0,0,0,.06)}
-        .content-card h2{font-size:1.2rem;font-weight:700;color:#800020;margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid #fff3cd}
-        .content-card h2:first-of-type{margin-top:0}
-        .content-card p{color:#555;font-size:.95rem;margin-bottom:12px}
-        .content-card ul{padding-left:24px;margin-bottom:12px}
-        .content-card ul li{color:#555;font-size:.95rem;margin-bottom:6px}
-        .update-date{text-align:center;color:#888;font-size:.85rem;margin-top:20px}
-        .back-link{display:inline-flex;align-items:center;gap:6px;margin:30px auto;padding:12px 24px;background:#800020;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;transition:.3s}
-        .back-link:hover{background:#006064}
-        .back-container{text-align:center}
-        .footer{background:#33000f;color:#ccc;padding:30px 20px;text-align:center;font-size:.85rem}
-        .footer a{color:#ffd600;text-decoration:none}
-        .floating-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#555;padding:12px 50px 12px 20px;font-size:.82rem;line-height:1.6;text-align:center;z-index:9999;box-shadow:0 -2px 15px rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.06)}
-        .floating-banner strong{color:#5c0018}
-        .floating-banner span{color:#800020;font-weight:700}
-        .floating-banner-close{position:absolute;top:50%;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px}
-        @media(max-width:768px){.content-card{padding:25px 20px}.page-hero h1{font-size:1.4rem}}
+        .page-head{background:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
+        .brandmark{font-size:1.3rem;font-weight:700;color:#800020;text-decoration:none}
+        .lang-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #800020;border-radius:25px;background:none;color:#800020;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
+        .lang-btn:hover{background:#800020;color:#fff}
+        .biz-strip{background:#fffbea;border-bottom:1px solid #b2dfdb;padding:10px 20px;text-align:center;font-size:.85rem;color:#555}
+        .biz-strip strong{color:#5c0018}
+        .inner-lead{background:linear-gradient(135deg,#004d56,#800020);color:#fff;padding:40px 20px;text-align:center}
+        .inner-lead h1{font-size:1.8rem;font-weight:700;margin-bottom:8px}
+        .inner-lead p{font-size:.95rem;opacity:.85}
+        .doc-body{max-width:900px;margin:40px auto;padding:0 20px}
+        .copy-card{background:#fff;border-radius:16px;padding:40px 35px;box-shadow:0 2px 15px rgba(0,0,0,.06)}
+        .copy-card h2{font-size:1.2rem;font-weight:700;color:#800020;margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid #fff3cd}
+        .copy-card h2:first-of-type{margin-top:0}
+        .copy-card p{color:#555;font-size:.95rem;margin-bottom:12px}
+        .copy-card ul{padding-left:24px;margin-bottom:12px}
+        .copy-card ul li{color:#555;font-size:.95rem;margin-bottom:6px}
+        .revised-date{text-align:center;color:#888;font-size:.85rem;margin-top:20px}
+        .back-anchor{display:inline-flex;align-items:center;gap:6px;margin:30px auto;padding:12px 24px;background:#800020;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;transition:.3s}
+        .back-anchor:hover{background:#006064}
+        .back-wrap{text-align:center}
+        .page-foot{background:#33000f;color:#ccc;padding:30px 20px;text-align:center;font-size:.85rem}
+        .page-foot a{color:#ffd600;text-decoration:none}
+        .promo-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#555;padding:12px 50px 12px 20px;font-size:.82rem;line-height:1.6;text-align:center;z-index:9999;box-shadow:0 -2px 15px rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.06)}
+        .promo-bar strong{color:#5c0018}
+        .promo-bar span{color:#800020;font-weight:700}
+        .promo-dismiss{position:absolute;top:50%;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+        @media(max-width:768px){.copy-card{padding:25px 20px}.inner-lead h1{font-size:1.4rem}}
     </style>
 </head>
 <body>
 
-<header class="header">
-    <a href="en.html" class="header-logo">CYANOTI</a>
-    <a href="terms.html" class="lang-toggle">AR</a>
+<header class="page-head">
+    <a href="en.html" class="brandmark">CYANOTI</a>
+    <a href="terms.html" class="lang-btn">AR</a>
 </header>
 
-<div class="identity-bar">
+<div class="biz-strip">
     <strong>Information Technology & Telecommunication (IT&T) FZCO</strong> | License No: 2768 | Jebel Ali Free Zone
 </div>
 
-<div class="page-hero">
+<div class="inner-lead">
     <h1>Terms & Conditions</h1>
     <p>Please read these terms and conditions carefully before using this website</p>
 </div>
 
-<div class="content">
-    <div class="content-card">
+<div class="doc-body">
+    <div class="copy-card">
 
         <h2>1. Introduction</h2>
         <p>Welcome to the website of Information Technology & Telecommunication (IT&T) FZCO (hereinafter referred to as "the Company" or "we"). By using this website, you agree to be bound by these terms and conditions. If you do not agree to any of these terms, please do not use the website.</p>
@@ -111,25 +111,25 @@
             <li><strong>Address:</strong> Jebel Ali Free Zone, Dubai, United Arab Emirates</li>
         </ul>
 
-        <p class="update-date">Last Updated: December 2026</p>
+        <p class="revised-date">Last Updated: December 2026</p>
     </div>
 
-    <div class="back-container">
-        <a href="en.html" class="back-link">← Back to Home</a>
+    <div class="back-wrap">
+        <a href="en.html" class="back-anchor">← Back to Home</a>
     </div>
 </div>
 
-<footer class="footer">
+<footer class="page-foot">
     <p>&copy; 2026 Information Technology & Telecommunication (IT&T) FZCO - All Rights Reserved | License No: 2768</p>
 </footer>
 
-<div class="floating-banner" id="floatingBanner">
-    <button class="floating-banner-close" id="closeBanner">&times;</button>
+<div class="promo-bar" id="promoBar">
+    <button class="promo-dismiss" id="dismissPromo">&times;</button>
     <strong>Information Technology & Telecommunication (IT&T) FZCO</strong> | License No: <span>2768</span> | JAFZA
 </div>
 
 <script>
-document.getElementById('closeBanner').addEventListener('click',function(){document.getElementById('floatingBanner').style.display='none'});
+document.getElementById('dismissPromo').addEventListener('click',function(){document.getElementById('promoBar').style.display='none'});
 </script>
 </body>
 </html>
