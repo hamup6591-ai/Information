@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>شرح إعادة شحن الرصيد | دليل أوريدو الكويت</title>
+<meta name="description" content="دليل إرشادي ومعلوماتي يوضّح الطرق الرسمية المتعارف عليها لإعادة شحن رصيد خطوط الاتصالات في دولة الكويت. الموقع مستقل ولا يقدّم خدمات شحن ولا يتبع أي شركة اتصالات.">
+<meta name="robots" content="index, follow">
+<title>دليل إرشادي: التعريف بطرق إعادة شحن الرصيد | معلومات عامة</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-  body { background: #f5f7fa; color: #222; min-height: 100vh; line-height: 1.7; }
+  body { background: #f5f7fa; color: #222; min-height: 100vh; line-height: 1.8; }
 
   .topbar {
     background: #fff; padding: 16px 24px; display: flex;
@@ -19,12 +21,23 @@
   }
   .topbar .title { font-weight: 800; color: #000; font-size: 16px; }
 
+  .disclaimer-top {
+    background: #fffbeb; border-bottom: 2px solid #f59e0b;
+    padding: 10px 20px; color: #92400e; font-size: 13px; text-align: center;
+  }
+  .disclaimer-top strong { color: #78350f; }
+
   .hero {
     background: linear-gradient(135deg, #f07a8d 0%, #e54867 100%);
     color: #fff; padding: 50px 24px; text-align: center;
   }
-  .hero h1 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
-  .hero p { font-size: 15px; opacity: 0.95; max-width: 640px; margin: 0 auto; }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 6px 14px; border-radius: 20px; font-size: 12px;
+    margin-bottom: 14px; font-weight: 700;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  .hero p { font-size: 15px; opacity: 0.95; max-width: 680px; margin: 0 auto; }
 
   .wrap { max-width: 900px; margin: -30px auto 40px; padding: 0 20px; position: relative; z-index: 2; }
 
@@ -33,40 +46,39 @@
     box-shadow: 0 6px 24px rgba(0,0,0,0.08); margin-bottom: 24px;
   }
 
-  .steps { counter-reset: step; list-style: none; padding: 0; }
-  .step {
-    position: relative; padding: 18px 70px 18px 18px;
-    background: #fafafa; border-right: 4px solid #f07a8d;
-    border-radius: 10px; margin-bottom: 14px;
-  }
-  .step::before {
-    counter-increment: step;
-    content: counter(step);
-    position: absolute; right: 18px; top: 18px;
-    width: 38px; height: 38px; background: #f07a8d; color: #fff;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 16px;
-  }
-  .step h3 { color: #000; font-size: 17px; margin-bottom: 6px; }
-  .step p { color: #444; font-size: 14px; }
+  h2 { color: #000; font-size: 22px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  h2 svg { width: 24px; height: 24px; stroke: #f07a8d; fill: none; stroke-width: 2.5; }
+  h3 { color: #000; font-size: 17px; margin: 14px 0 6px; }
+  p { color: #444; font-size: 15px; margin-bottom: 10px; }
+  ul { margin: 10px 24px 14px; }
+  ul li { color: #444; font-size: 15px; margin-bottom: 6px; }
 
-  h2 { color: #000; font-size: 22px; font-weight: 800; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
-  h2 svg { width: 26px; height: 26px; stroke: #f07a8d; fill: none; stroke-width: 2.5; }
-
-  .methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .method {
-    background: #fafafa; padding: 18px; border-radius: 10px;
-    border-top: 3px solid #f07a8d;
+  .intro {
+    background: #f0f9ff; border-right: 4px solid #0ea5e9;
+    padding: 16px 20px; border-radius: 10px; margin-bottom: 20px;
+    color: #075985; font-size: 14px;
   }
-  .method h4 { color: #000; font-size: 16px; margin-bottom: 8px; }
-  .method p { color: #555; font-size: 14px; }
 
-  .note {
+  .info-box {
     background: #fff5f6; border-right: 4px solid #f07a8d;
-    padding: 14px 18px; border-radius: 8px; color: #7f1d1d;
-    font-size: 14px; margin-top: 18px;
+    padding: 16px 20px; border-radius: 10px; margin: 16px 0;
+    color: #7f1d1d; font-size: 14px;
   }
-  .note strong { color: #e54867; display: block; margin-bottom: 4px; }
+  .info-box strong { color: #e54867; display: block; margin-bottom: 4px; }
+
+  .warning-box {
+    background: #fffbeb; border-right: 4px solid #f59e0b;
+    padding: 16px 20px; border-radius: 10px; margin: 16px 0;
+    color: #92400e; font-size: 14px;
+  }
+  .warning-box strong { color: #d97706; display: block; margin-bottom: 4px; }
+
+  .official-box {
+    background: #ecfdf5; border-right: 4px solid #10b981;
+    padding: 16px 20px; border-radius: 10px; margin: 16px 0;
+    color: #065f46; font-size: 14px;
+  }
+  .official-box strong { color: #059669; display: block; margin-bottom: 4px; }
 
   .back-home {
     display: inline-flex; align-items: center; gap: 8px;
@@ -84,81 +96,114 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
     عودة
   </a>
-  <div class="title">دليل أوريدو الكويت</div>
+  <div class="title">دليل إرشادي ومعلوماتي</div>
   <span></span>
 </header>
 
+<div class="disclaimer-top">
+  <strong>تنويه:</strong> هذا المحتوى إرشادي ومعلوماتي فقط. هذا الموقع مستقل ولا يتبع أي شركة اتصالات ولا يقدّم خدمات شحن أو دفع.
+</div>
+
 <section class="hero">
-  <h1>شرح إعادة شحن الرصيد</h1>
-  <p>دليل خطوة بخطوة لشحن رصيد خط أوريدو الكويت بأسهل الطرق</p>
+  <span class="badge">محتوى إرشادي · معلومات عامة</span>
+  <h1>التعريف بطرق إعادة شحن الرصيد</h1>
+  <p>شرح معلوماتي حول آليات شحن الرصيد لخطوط الاتصالات المسبقة الدفع في دولة الكويت</p>
 </section>
 
 <main class="wrap">
+
+  <div class="card">
+    <div class="intro">
+      <strong>قبل القراءة:</strong> يوفّر هذا الدليل معلومات عامة للقارئ لفهم مفهوم "شحن الرصيد" في خطوط الاتصالات المسبقة الدفع. لا يقوم هذا الموقع بأي عملية شحن ولا يطلب أي بيانات مالية من المستخدم.
+    </div>
+
+    <h2>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      ما هو شحن الرصيد؟
+    </h2>
+    <p>
+      "شحن الرصيد" مصطلح يُقصد به إضافة قيمة مالية إلى حساب الخط الهاتفي المسبق الدفع (Prepaid)، بحيث يتمكّن مستخدم الخط من إجراء المكالمات، وإرسال الرسائل، واستخدام باقات الإنترنت. الرصيد المضاف يُخصم تدريجياً حسب الاستهلاك الفعلي أو حسب الباقة التي يختارها المستخدم.
+    </p>
+    <p>
+      تختلف قيمة بطاقات الشحن وفئاتها من مشغّل لآخر، وتُوفّرها شركات الاتصالات عبر عدة قنوات رسمية. هذا الدليل يتناول الطرق المتعارف عليها بشكل عام، ويُنصح دائماً بمراجعة الموقع الرسمي لشركة الاتصالات الخاصة بك للحصول على المعلومات الدقيقة والمحدّثة.
+    </p>
+  </div>
+
   <div class="card">
     <h2>
-      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      خطوات شحن الرصيد
+      <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      القنوات العامة للشحن (معلومات عامة)
     </h2>
-    <ol class="steps">
-      <li class="step">
-        <h3>احصل على بطاقة الشحن أو كود الشحن</h3>
-        <p>اشترِ بطاقة شحن أوريدو من أي منفذ بيع معتمد (البقالات، محطات الوقود، مراكز أوريدو) أو احصل على كود إلكتروني عبر التطبيقات المصرفية.</p>
-      </li>
-      <li class="step">
-        <h3>افتح لوحة الاتصال في هاتفك</h3>
-        <p>اذهب إلى تطبيق الهاتف (Phone/Dialer) في هاتفك.</p>
-      </li>
-      <li class="step">
-        <h3>اطلب الكود <strong>*101*رقم_البطاقة#</strong></h3>
-        <p>أدخل الرمز *101* ثم رقم بطاقة الشحن المكوّن من 14 رقم ثم علامة #، واضغط زر الاتصال.</p>
-      </li>
-      <li class="step">
-        <h3>انتظر رسالة التأكيد</h3>
-        <p>ستصلك رسالة SMS خلال ثوانٍ تؤكد إضافة الرصيد لحسابك ومدى الصلاحية.</p>
-      </li>
-      <li class="step">
-        <h3>تحقق من الرصيد</h3>
-        <p>اطلب الكود <strong>*100#</strong> للاستعلام عن الرصيد الحالي والتأكد من إضافته بنجاح.</p>
-      </li>
-    </ol>
 
-    <div class="note">
-      <strong>ملاحظة مهمة</strong>
-      هذا الموقع دليل إرشادي فقط ولا يقوم بأي عمليات شحن. جميع عمليات الشحن تتم عبر القنوات الرسمية لأوريدو الكويت.
+    <h3>1. بطاقات الشحن الورقية أو الإلكترونية</h3>
+    <p>تُباع بطاقات الشحن في عدد من المنافذ المعتمدة من قِبل شركة الاتصالات. تحتوي كل بطاقة عادةً على رقم سري يتم إدخاله لإضافة قيمتها إلى الحساب. طريقة الإدخال وطرق التفعيل تختلف من مشغّل لآخر ويجب الرجوع للمصدر الرسمي.</p>
+
+    <h3>2. التطبيقات الرسمية لشركات الاتصالات</h3>
+    <p>معظم شركات الاتصالات توفّر تطبيقاً رسمياً على متاجر التطبيقات (App Store و Google Play) يمكن من خلاله شحن الرصيد باستخدام وسائل دفع إلكترونية معتمدة.</p>
+
+    <h3>3. المواقع الإلكترونية الرسمية</h3>
+    <p>كل شركة اتصالات لديها موقع رسمي على الإنترنت يقدّم خدمة الشحن للعملاء. من المهم التأكد من عنوان الموقع (URL) والتحقق من شهادة الأمان قبل إدخال أي بيانات.</p>
+
+    <h3>4. التطبيقات المصرفية المعتمدة</h3>
+    <p>بعض البنوك المحلية في دولة الكويت تدعم إضافة الرصيد لخطوط الاتصالات ضمن خدمات التطبيق المصرفي الخاص بها. تختلف التفاصيل حسب البنك وشركة الاتصالات.</p>
+
+    <h3>5. أجهزة الخدمة الذاتية (Kiosks)</h3>
+    <p>تتوفّر في بعض مراكز الخدمة والمجمعات أجهزة ذاتية تتيح شحن الرصيد باستخدام العملة الورقية أو البطاقات البنكية.</p>
+
+    <div class="info-box">
+      <strong>ملاحظة معلوماتية</strong>
+      القنوات المذكورة أعلاه هي أنواع عامة متعارف عليها. التفاصيل الفعلية مثل الأرقام القصيرة، أسماء التطبيقات، وفئات البطاقات تختلف من مشغّل لآخر، ويجب الحصول عليها حصراً من المصادر الرسمية لشركة الاتصالات.
     </div>
   </div>
 
   <div class="card">
     <h2>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-      طرق أخرى للشحن
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      نصائح أمنية عامة
     </h2>
-    <div class="methods">
-      <div class="method">
-        <h4>تطبيق Ooredoo</h4>
-        <p>حمّل تطبيق أوريدو وأضف بطاقتك الائتمانية لشحن الرصيد بضغطة واحدة.</p>
-      </div>
-      <div class="method">
-        <h4>الموقع الرسمي</h4>
-        <p>ادخل على ooredoo.com.kw واختر "اشحن الآن" ثم ادفع ببطاقتك.</p>
-      </div>
-      <div class="method">
-        <h4>التطبيقات المصرفية</h4>
-        <p>معظم البنوك الكويتية تدعم شحن أوريدو مباشرة من تطبيق البنك.</p>
-      </div>
-      <div class="method">
-        <h4>أجهزة الخدمة الذاتية</h4>
-        <p>متوفرة في فروع أوريدو والمجمعات التجارية والسوبر ماركت.</p>
-      </div>
+    <ul>
+      <li>لا تُدخل بيانات بطاقتك البنكية أو رقم بطاقة الشحن إلا على المواقع والتطبيقات الرسمية لشركة الاتصالات.</li>
+      <li>تجنّب الروابط التي تصلك عبر الرسائل النصية أو البريد الإلكتروني من مصادر غير معروفة، حتى لو ادّعت أنها من شركة اتصالات.</li>
+      <li>تأكّد من وجود رمز القفل (🔒) في شريط المتصفح وأن العنوان يبدأ بـ https.</li>
+      <li>لا تُشارك رقم بطاقة الشحن السري أو رموز OTP مع أي شخص، حتى لو ادّعى أنه من خدمة العملاء.</li>
+      <li>احتفظ بإيصالات العمليات التي تُجريها، سواءً إلكترونياً أو ورقياً.</li>
+      <li>في حال الشك، اتصل بخدمة عملاء شركة الاتصالات مباشرة عبر الرقم الرسمي المعلن على موقعها.</li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>تحذير مهم</strong>
+      هذا الموقع (ittguide.online) موقع معلوماتي بحت ولا يستقبل أي بيانات مالية ولا يقوم بأي عملية شحن. إذا طلب منك أي طرف بيانات بطاقتك أو كلمة مرور حسابك بزعم كونه هذا الموقع فهو ادّعاء كاذب.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      للحصول على معلومات رسمية
+    </h2>
+    <p>
+      للحصول على المعلومات الدقيقة والرسمية حول خدمات الشحن، أسعار البطاقات، والعروض المتوفّرة، يرجى الرجوع مباشرة إلى:
+    </p>
+    <ul>
+      <li>الموقع الرسمي لشركة الاتصالات الخاصة بك.</li>
+      <li>التطبيق الرسمي للشركة على متاجر التطبيقات.</li>
+      <li>خدمة العملاء عبر الأرقام الرسمية المعلنة.</li>
+      <li>أقرب فرع لشركة الاتصالات.</li>
+    </ul>
+
+    <div class="official-box">
+      <strong>تذكير</strong>
+      نحن لا نمثّل أي شركة اتصالات ولا ننوب عنها. المحتوى الموجود هنا للتعريف العام فقط، ويجب التحقّق من كل المعلومات من المصادر الرسمية قبل اتخاذ أي إجراء.
     </div>
   </div>
 
   <div style="text-align:center">
     <a href="index.html" class="back-home">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3m-6 0a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1m-6 0h6"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       العودة للصفحة الرئيسية
     </a>
   </div>
+
 </main>
 
 </body>
